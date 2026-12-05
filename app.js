@@ -327,7 +327,7 @@ function stopReaderSpeech(){
   if('speechSynthesis' in window)window.speechSynthesis.cancel();
   const button=$('#reader-speak'),status=$('#reader-speech-status');
   if(button){button.textContent='🔊 Read this page';button.setAttribute('aria-pressed','false');}
-  if(status)status.textContent='Read aloud · 2× speed';
+  if(status)status.textContent='Read aloud · 1.5× speed';
 }
 function speakReaderPage(){
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
@@ -337,18 +337,18 @@ function speakReaderPage(){
   const text=readerPageText(),chunks=readerSpeechChunks(text);if(!chunks.length)return;
   const run=++readerSpeechRun;let chunkIndex=0;
   const status=$('#reader-speech-status');
-  status.textContent='Read aloud · 2× speed';
+  status.textContent='Read aloud · 1.5× speed';
   readerSpeechActive=true;$('#reader-speak').textContent='■ Stop reading';$('#reader-speak').setAttribute('aria-pressed','true');
   window.speechSynthesis.cancel();
   const speakNext=()=>{
     if(run!==readerSpeechRun)return;
-    if(chunkIndex>=chunks.length){setReaderSpeechIdle();status.textContent='Read aloud · 2× speed';return;}
+    if(chunkIndex>=chunks.length){setReaderSpeechIdle();status.textContent='Read aloud · 1.5× speed';return;}
     const chunk=chunks[chunkIndex++],voice=preferredReaderVoice(chunk),utterance=new SpeechSynthesisUtterance(chunk);
-    if(voice){utterance.voice=voice;utterance.lang=voice.lang;status.textContent=`${voice.name} · 2× speed`;}
-    else{utterance.lang=/[\u0C00-\u0C7F]/.test(chunk)?'te-IN':'en-IN';status.textContent=`${utterance.lang} voice · 2× speed`;}
-    utterance.rate=2;utterance.pitch=1;utterance.volume=1;
+    if(voice){utterance.voice=voice;utterance.lang=voice.lang;status.textContent=`${voice.name} · 1.5× speed`;}
+    else{utterance.lang=/[\u0C00-\u0C7F]/.test(chunk)?'te-IN':'en-IN';status.textContent=`${utterance.lang} voice · 1.5× speed`;}
+    utterance.rate=1.5;utterance.pitch=1;utterance.volume=1;
     utterance.onend=speakNext;
-    utterance.onerror=event=>{if(run===readerSpeechRun){setReaderSpeechIdle();status.textContent=event.error==='interrupted'?'Reading stopped · 2× speed':'Voice unavailable in this browser.';}};
+    utterance.onerror=event=>{if(run===readerSpeechRun){setReaderSpeechIdle();status.textContent=event.error==='interrupted'?'Reading stopped · 1.5× speed':'Voice unavailable in this browser.';}};
     window.speechSynthesis.speak(utterance);
   };
   speakNext();
@@ -616,3 +616,4 @@ $$('[data-close-signin]').forEach(b=>b.addEventListener('click',()=>$('#signin-m
 $('#signin-modal').addEventListener('click',e=>{if(e.target===$('#signin-modal'))$('#signin-modal').close();});
 function setDate(){const d=new Date();$('#today-date').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}).toUpperCase();}
 setDate();renderModules();renderProgress();renderGame();updateLineNumbers();
+
