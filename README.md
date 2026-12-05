@@ -15,7 +15,7 @@ GitHub Pages serves only the static learning experience. Google and email sign-i
 ## Course experience
 
 - 147 short modules, organized as three micro-lessons for each of 49 C topics. The final topics are Structures, Unions, and File Handling.
-- Every micro-lesson has separate slides: a plain definition, why it matters, one slide for each example line, and a short recap. A speaker button reads lesson slides and quiz pages at 2× speed, preferring an available female English-India voice and grouping narration into longer phrases for smoother reading.
+- Every micro-lesson has separate slides: a plain definition, why it matters, one slide for each example line, and a short recap. A speaker button reads lesson slides and quiz pages at 1.5× speed, preferring an available female English-India voice and grouping narration into longer phrases for smoother reading.
 - Every micro-lesson ends with two full C practice examples before its five-question quiz. Learners can copy an example into the real compiler, run it, then answer questions with immediate feedback.
 - A course review quiz selects ten questions from course topics.
 - An embedded Clang 18 compiler that compiles standard C to WebAssembly and runs programs in the browser, with stdin, compiler diagnostics, and a 10-second run limit. The toolchain downloads on first use (~23 MB); learner code stays in the browser. OS-specific Windows/Linux APIs are not available. See [Derle](https://github.com/senolgulgonul/derle) for compiler attribution and toolchain details.
@@ -25,3 +25,4 @@ GitHub Pages serves only the static learning experience. Google and email sign-i
 - Real Google and email/password sign-in uses Firebase Authentication after setup. User credentials are handled by Firebase; learning progress remains stored in this browser. Follow [AUTH_SETUP.md](AUTH_SETUP.md) to configure the Firebase web app.
 
 The C-bot uses local example answers and does not connect to a generative AI service.
+
