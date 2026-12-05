@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>C-Spark — Learn C, one small win at a time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="course.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="C-Spark home"><span class="brand-mark">C<span>✦</span></span><span>C-Spark</span></a>
+      <div class="side-label">LEARN</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span>Home</button><button class="nav-link" data-view="about"><span class="nav-icon">✦</span>About course</button>
+        <button class="nav-link" data-view="lessons"><span class="nav-icon">▤</span>Lessons <span class="nav-count" id="course-nav-total">120</span></button><button class="nav-link compiler-nav-link" data-view="compiler"><span class="nav-icon">⌘</span>C compiler <span class="compiler-nav-glow"></span></button>
+        <button class="nav-link" data-view="games"><span class="nav-icon">⌘</span>Play zone <span class="nav-dot"></span></button>
+        <button class="nav-link" data-view="quiz"><span class="nav-icon">☑</span>Quick quiz</button>
+      </nav>
+      <div class="side-label side-label-spaced">YOUR SPACE</div>
+      <nav class="side-nav" aria-label="Your learning space">
+        <button class="nav-link" data-view="progress"><span class="nav-icon">◷</span>My progress</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak-card"><div class="streak-icon">✳</div><div><strong id="streak-number">1 day streak</strong><span>Little steps add up.</span></div><div class="sparkline">⌁</div></div>
+        <button class="profile-button" id="open-signin"><span class="avatar" id="profile-avatar">?</span><span class="profile-copy"><strong id="profile-name">Guest learner</strong><small id="profile-status">Sign in to your profile</small></span><span class="more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>MY LEARNING</span><span class="crumb-slash">/</span><strong id="crumb-current">Home</strong></div>
+        <div class="top-actions"><span class="top-streak">✳ <b id="top-streak-number">1</b> day</span><button class="help-link" id="open-help">Need a hand?</button><button class="avatar small-avatar" id="top-signin" aria-label="Sign in">?</button></div>
+      </header>
+
+      <section class="view active-view" id="view-home">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span>YOUR LEARNING DESK</div><h1>Hey there, <span>coder.</span></h1><p class="subhead">A little C, a little practice. You’ve got this.</p></div><div class="date-pill"><span class="date-sun">☼</span><span id="today-date">TODAY</span></div></div>
+
+        <div class="hero-card">
+          <div class="hero-copy"><div class="hero-kicker"><span class="pill">YOUR NEXT STEP</span><span class="duration">◷ &nbsp;5 min</span></div><h2>One small<br />step into C.</h2><p>Learn how computers follow simple instructions, one friendly step at a time.</p><div class="hero-actions"><button class="button button-mint" id="start-lesson">Start this lesson <span>↗</span></button><button class="compiler-glow-button" data-goto="compiler">⌘ &nbsp; Try C compiler</button><button class="quiet-button" id="open-about-course">✦ &nbsp;About course</button></div><div class="hero-foot"><span class="tiny-avatars"><i>✦</i><i>c</i><i>+</i></span><span>Made for first-time coders</span></div></div>
+          <div class="hero-art" aria-label="Animated C program illustration"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="float-chip chip-left">#include</div><div class="float-chip chip-right">printf()</div><div class="code-window"><div class="window-top"><span></span><span></span><span></span><small>hello.c</small></div><div class="code-lines"><div><i>01</i><span class="code-purple">#include</span> <span class="code-mint">&lt;stdio.h&gt;</span></div><div><i>02</i><span class="code-purple">int</span> main() {</div><div><i>03</i>&nbsp; printf(<span class="code-mint">"Hello!"</span>);</div><div><i>04</i>&nbsp; <span class="code-purple">return</span> 0;</div><div><i>05</i>}</div></div><div class="run-output"><span class="output-dot"></span><span>Hello, world!</span><span class="cursor"></span></div></div><div class="art-spark">✳</div><div class="art-label">YOUR FIRST PROGRAM <span>→</span></div></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">A NICE, EASY START</span><h2>Your learning path</h2></div><button class="text-button" data-goto="lessons">See all lessons <span>→</span></button></div>
+        <div class="module-grid" id="home-modules"></div>
+        <div class="bottom-grid"><div class="practice-card"><div class="practice-top"><div><span class="eyebrow">TINY CHALLENGE</span><h3>What will this print?</h3></div><span class="practice-icon">⌘</span></div><pre><code>printf("C is fun!");</code></pre><div class="challenge-answers"><button data-challenge="A">A <span>It prints C is fun!</span></button><button data-challenge="B">B <span>It prints nothing</span></button></div><div class="challenge-feedback" id="challenge-feedback" aria-live="polite"></div></div><div class="progress-card"><div class="progress-copy"><span class="eyebrow">YOUR PROGRESS</span><h3>Every step counts.</h3><p><b id="progress-count">0</b> of <span id="course-total">120</span> lessons complete</p><button class="text-button" data-goto="progress">View progress <span>→</span></button></div><div class="progress-ring" id="progress-ring"><div><strong id="progress-percent">0%</strong><small>DONE</small></div></div></div></div>
+      </section>
+
+      <section class="view" id="view-about"><div class="page-title"><div class="eyebrow"><span class="live-dot"></span>ABOUT THE COURSE</div><h1>A gentle path into <span>C.</span></h1><p>Small ideas, clear examples, and practice at your own pace.</p></div><div class="about-course-grid"><article class="about-course-card about-course-main"><span class="eyebrow">C FOUNDATION · <b id="about-module-total">147</b> MINI MODULES</span><h2>Learn one little thing at a time.</h2><p>Start with what a program is. Then learn values, choices, loops, functions, arrays, pointers, and more. Finish with Structures, Unions, and File Handling.</p><div class="about-action-row"><button class="button button-mint" data-goto="lessons">Browse all modules <span>→</span></button><button class="compiler-glow-button" data-goto="compiler">⌘ &nbsp; Try C compiler</button></div></article><article class="about-course-card"><span class="about-step">01</span><h3>Read a slide</h3><p>Each slide explains one point in simple words with a small example.</p></article><article class="about-course-card"><span class="about-step">02</span><h3>Run code examples</h3><p>Try two complete C programs for each topic before its five-question quiz.</p></article><article class="about-course-card"><span class="about-step">03</span><h3>Practice by playing</h3><p>Try Output Orbit, Code Order, and Bug Finder when you want a break.</p></article></div></section><section class="view" id="view-lessons"><div class="page-title"><div class="eyebrow"><span class="live-dot"></span>THE COURSE</div><h1>Small lessons.<br /><span>Big aha moments.</span></h1><p><span id="course-module-total-title">147</span> short modules, from your first line to File Handling.</p></div><div class="module-directory-tools"><input id="module-search" type="search" placeholder="Search a C topic…" aria-label="Search course modules" /><span id="module-count">147 of 147 modules</span></div><div class="lesson-list" id="lesson-list"></div></section>
+      <section class="view" id="view-compiler"><div class="page-title"><div class="eyebrow"><span class="live-dot"></span>REAL C COMPILER</div><h1>Your C <span>playground.</span></h1><p>Compile and run standard C programs in your browser.</p><button class="compiler-return-button" id="return-to-lesson" hidden>← Return to lesson</button></div><section class="real-compiler-shell"><div class="real-compiler-note"><span>CLANG · WEBASSEMBLY</span><p>First load downloads about 23 MB. Code compiles and runs in your browser.</p><p class="compiler-handoff" id="compiler-handoff" hidden></p><p class="stdin-guide">For scanf, enter values in the "Input (stdin)" box. It is beside the code on wide screens and below the code on smaller screens. Put one value per line before Run.</p><a href="https://senolgulgonul.github.io/derle/" target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a></div><iframe class="real-compiler-frame" title="Full C compiler powered by Clang" src="https://senolgulgonul.github.io/derle/" referrerpolicy="no-referrer"></iframe><small class="compiler-credit">Compiler by <a href="https://github.com/senolgulgonul/derle" target="_blank" rel="noopener noreferrer">Derle</a> · Compiler diagnostics and program output appear in Console.</small></section>
+<div class="compiler-layout" hidden><section class="compiler-panel"><div class="compiler-topbar"><div class="editor-file"><span class="editor-file-dot"></span><span>main.c</span></div><div class="editor-top-actions"><button data-code-sample="hello">Hello world</button><button data-code-sample="variables">Variables</button><button data-code-sample="if">If / else</button></div></div><label class="sr-only" for="c-code-editor">C source code</label><div class="code-editor-wrap"><pre class="code-line-numbers" id="code-line-numbers" aria-hidden="true">1</pre><textarea id="c-code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="C code editor">#include &lt;stdio.h&gt;
+
+int main() {
+    int score = 5;
+    printf("My score is %d", score);
+    return 0;
+}</textarea></div><div class="compiler-toolbar"><span>Local beginner runner · your code stays in this browser</span><button class="compiler-run-button" id="run-c-code"><span>▶</span> Compile &amp; run</button></div></section><section class="compiler-output-panel" id="compiler-output-panel"><div class="compiler-output-head"><div><span class="output-light"></span><b>Program output</b></div><button id="clear-compiler-output">Clear</button></div><div class="compiler-status" id="compiler-status">Ready when you are.</div><pre id="compiler-output" aria-live="polite">Run your first program to see its output here.</pre><div class="compiler-limit"><span>ⓘ</span><p>This practice runner supports simple variables, math, printf, puts, and basic if / else examples. It is a learning tool, not a full system C compiler yet.</p></div></section></div><div class="compiler-about" hidden><span>TRY IT</span><p>Change <code>score = 5</code> to another number, then press <b>Compile &amp; run</b>.</p></div></section><section class="view" id="view-games"><div class="page-title"><div class="eyebrow"><span class="live-dot"></span>PLAY ZONE</div><h1>Learn by <span>playing.</span></h1><p>Three friendly games to practise C, one small round at a time.</p></div><div class="game-mode-picker"><button class="game-mode-button active" data-game-mode="output">01 &nbsp; Output Orbit</button><button class="game-mode-button" data-game-mode="order">02 &nbsp; Code Order</button><button class="game-mode-button" data-game-mode="bugs">03 &nbsp; Bug Finder</button></div><div class="game-layout"><div class="game-card main-game"><div class="game-head"><div class="game-icon big">⌘</div><span class="game-score-pill" id="game-score">0 wins</span></div><span class="eyebrow" id="game-eyebrow">GAME 01 · OUTPUT ORBIT</span><h2 id="game-title">Read the code.<br />Pick the output.</h2><p id="game-description">What will the computer show? Choose one answer.</p><div class="game-snippet" id="game-snippet"></div><div class="game-options" id="game-options"></div><div id="game-extra"></div><div class="game-result" id="game-result" aria-live="polite"></div><button class="button button-mint" id="next-game">Next round <span>→</span></button></div><div class="game-side"><div class="mini-game-card"><div class="mini-icon">✳</div><span class="eyebrow">FRIENDLY PRACTICE</span><h3>Every try teaches you.</h3><p>Read slowly, try an answer, then use the hint. You can switch games whenever you like.</p><span class="soon-pill">3 GAMES · NO PRESSURE</span></div><div class="game-tip"><span>✳</span><div><b>Little tip</b><p>C runs one instruction at a time, from top to bottom. Follow the lines with your finger.</p></div></div></div></div></section>
+      <section class="view" id="view-quiz"><div class="page-title"><div class="eyebrow"><span class="live-dot"></span>COURSE QUIZ</div><h1>Review all your <span>C-smarts.</span></h1><p>10 questions from the full course. Each lesson also has its own checkpoint quiz.</p></div><div class="quiz-card" id="quiz-card"></div></section>
+      <section class="view" id="view-progress"><div class="page-title"><div class="eyebrow"><span class="live-dot"></span>YOUR SPACE</div><h1>Look how far <span>you’ve come.</span></h1><p>Progress is built one small win at a time.</p></div><div class="progress-page-card"><div class="big-progress-ring" id="big-progress-ring"><div><strong id="big-progress-percent">0%</strong><small>COURSE</small></div></div><div><span class="eyebrow">YOUR C FOUNDATION</span><h2 id="progress-title">Your first step is waiting.</h2><p id="progress-description">Finish a lesson to see your progress bloom here.</p><button class="button button-mint" data-goto="lessons">Explore lessons <span>→</span></button></div></div><div class="section-heading progress-heading"><div><span class="eyebrow">COURSE CHECKLIST</span><h2>One step at a time</h2></div></div><div class="progress-checklist" id="progress-checklist"></div></section>
+
+      <footer class="footer"><span>Made with <b>✳</b> for curious minds.</span><span>C-Spark · C Foundation</span></footer>
+    </main>
+  </div>
+
+  <button class="compiler-fab" id="compiler-fab" data-goto="compiler" aria-label="Open C compiler"><span>⌘</span><span>C compiler</span></button>
+  <button class="chat-fab" id="chat-fab" aria-label="Ask C-bot"><span>✳</span><span>Ask C-bot</span><i></i></button>
+  <section class="chat-panel" id="chat-panel" aria-label="C-bot chat" aria-hidden="true"><header class="chat-header"><div class="bot-avatar">C<span>✦</span></div><div><strong> C-bot</strong><small><i></i> Ready to help</small></div><button id="close-chat" aria-label="Close chat">×</button></header><div class="chat-body" id="chat-body"><div class="chat-date">A FRIENDLY C HELPER</div><div class="chat-message bot-message">Hi! I’m C-bot ✳<br />Ask me anything about C. No question is too small.</div><div class="suggestions"><button>What is a variable?</button><button>Explain printf</button><button>What does main do?</button></div></div><form class="chat-input-row" id="chat-form"><input id="chat-input" placeholder="Ask a C question…" autocomplete="off" aria-label="Ask a C question" /><button type="submit" aria-label="Send message">↑</button></form><div class="chat-note">Friendly practice helper · not a person</div></section>
+
+  <dialog id="lesson-modal" class="lesson-modal reader-modal"><button class="modal-close" data-close-modal aria-label="Close lesson">×</button><div class="modal-content"><div class="eyebrow"><span class="live-dot"></span><span id="modal-module-label">MODULE 001</span><span id="reader-slide-count" class="slide-count">SLIDE 1 OF 1</span></div><h2 id="modal-title">Lesson</h2><div class="reader-progress"><div id="reader-progress-fill"></div></div><div class="reader-tool-row"><button class="reader-speak-button" id="reader-speak" type="button" aria-pressed="false">🔊 Read this page</button><span class="reader-speech-speed" id="reader-speech-status">Read aloud · 2× speed</span><button class="reader-compiler-link" data-practice-compiler>⌘ &nbsp; Practice this in the C compiler</button></div><section id="reader-slides"><div class="slide-tag" id="reader-slide-tag">THE SIMPLE IDEA</div><h3 id="reader-slide-title">What does this mean?</h3><p class="reader-slide-body" id="reader-slide-body"></p><div class="reader-code-wrap" id="reader-code-wrap" hidden><pre><code id="reader-code"></code></pre></div><div class="reader-nudge"><span>✦</span><span>Read one small point at a time. Ask C-bot if anything feels confusing.</span></div><div class="reader-actions"><button class="reader-back" id="reader-back">← Back</button><button class="button button-mint" id="reader-next">Next slide →</button></div></section><section class="reader-practice" id="reader-practice" hidden>
+  <div class="eyebrow">CODE PRACTICE <span class="practice-example-count" id="practice-example-count">EXAMPLE 1 OF 2</span></div>
+  <h3 id="practice-example-title">Complete example</h3>
+  <p class="practice-example-note" id="practice-example-note"></p>
+  <div class="practice-code-panel">
+    <div class="practice-code-head"><span>main.c</span><button type="button" id="practice-copy-code">Copy code</button></div>
+    <pre><code id="practice-example-code"></code></pre>
+  </div>
+  <p class="practice-compiler-hint">To run it, open the C compiler, paste the copied program, then press Compile &amp; Run.</p>
+  <div class="practice-example-nav">
+    <button class="reader-back" id="practice-back-slides">← Back to slides</button>
+    <div class="practice-example-controls"><button class="reader-back" id="practice-previous-example">← Previous</button><button class="reader-back" id="practice-next-example">Next example →</button></div>
+  </div>
+  <div class="reader-actions practice-example-actions"><button class="button button-mint" id="practice-open-compiler">Copy example &amp; open compiler <span>⌘</span></button><button class="button button-mint" id="practice-start-quiz">Continue to 5 questions →</button></div>
+</section><section class="module-quiz" id="module-quiz" hidden><div id="module-quiz-questions"><div class="eyebrow">QUICK CHECK · FIVE QUESTIONS</div><div class="quiz-progress"><span id="module-quiz-count">QUESTION 1 OF 5</span><span>Try your best</span></div><div class="quiz-progress-track"><i id="module-quiz-progress-fill" style="width:0%"></i></div><h3 id="module-quiz-question"></h3><div class="module-quiz-answers" id="module-quiz-answers"></div><div class="module-quiz-feedback" id="module-quiz-feedback" aria-live="polite"></div><button class="button button-mint" id="module-quiz-next" hidden>Next question →</button></div><div id="module-quiz-result" hidden><div class="eyebrow">LESSON COMPLETE</div><div class="reader-result-score" id="module-quiz-result-score">0 / 5</div><h3>Nice work, learner.</h3><p id="module-quiz-result-copy">You can try again or keep moving.</p><div class="reader-actions"><button class="reader-back" id="module-quiz-retry">Re-quiz ↻</button><button class="button button-mint" id="module-quiz-continue">Next module →</button></div></div></section></div></dialog>
+
+  <dialog id="signin-modal" class="signin-modal">
+  <button class="modal-close" data-close-signin aria-label="Close sign in">×</button>
+  <div class="signin-mark">C<span>✦</span></div><div class="eyebrow">YOUR C JOURNEY</div>
+  <h2 id="auth-heading">Sign in to C-Spark.</h2>
+  <p id="auth-description">Use Google or your email to sign in. Course progress is saved in this browser.</p>
+  <div id="auth-signed-in" hidden><p id="auth-welcome"></p><button class="button button-mint" id="auth-signout">Sign out</button></div>
+  <div id="auth-form-panel">
+    <button class="google-button" id="google-signin" type="button"><span class="google-g">G</span>Continue with Google</button>
+    <div class="signin-divider"><span>or</span></div>
+    <form id="email-auth-form" autocomplete="on">
+      <label class="email-label" for="name-input" id="name-label" hidden>Your name</label><input id="name-input" class="email-input" type="text" autocomplete="name" placeholder="Your name" hidden />
+      <label class="email-label" for="email-input">Email address</label><input id="email-input" name="email" class="email-input" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com" required />
+      <label class="email-label" for="password-input">Password</label><input id="password-input" name="password" class="email-input" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required />
+      <button class="button button-mint email-continue" id="email-continue" type="submit">Sign in with email <span>→</span></button>
+    </form>
+    <div class="auth-secondary-actions"><button type="button" id="email-mode-toggle">New here? Create an account</button><button type="button" id="reset-password">Forgot password?</button></div>
+  </div>
+  <small class="signin-small" id="auth-status" role="status" aria-live="polite">Set up Firebase to enable real sign-in.</small>
+</dialog>
+
+  <script src="auth-config.js"></script>
+  <script src="app.js"></script>
+  <script src="auth-loader.js"></script>
+</body>
+</html>
