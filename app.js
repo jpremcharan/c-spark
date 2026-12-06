@@ -51,8 +51,8 @@ const baseModules = [
 ];
 const modules=baseModules.flatMap((base,baseIndex)=>[
   {base,stage:0,title:`${base.title} · Simple idea`,short:base.short,lead:base.lead,explain:base.explain,code:base.code,quiz:base.quiz},
-  {base,stage:1,title:`${base.title} · See how it works`,short:`Follow the ${base.title.toLowerCase()} example, one step at a time.`,lead:`${base.lead} Ippudu example ni kalisi chuddam.`,explain:`Read the example one line at a time. Prathi line ki oka chinna pani untundi. ${base.quiz[3]}`,code:base.code,quiz:[`Which idea is this lesson about?`,[base.title,'Changing a webpage color','Choosing a music track'],0,base.quiz[3]]},
-  {base,stage:2,title:`${base.title} · Try an example`,short:`Practice ${base.title.toLowerCase()} with a tiny example.`,lead:`${base.lead} Ippudu nee turn.`,explain:`Start with the first line, then follow the next step. Modati line chaduvu, tarvata next line try cheyyi. Remember: ${base.short} ${base.quiz[3]}`,code:base.code,quiz:[`What is the best way to learn ${base.title.toLowerCase()}?`,['Read each line and try the small example','Skip the example and guess','Remove every name from the code'],0,base.quiz[3]]}
+  {base,stage:1,title:`${base.title} · See how it works`,short:`Follow the ${base.title.toLowerCase()} example, one step at a time.`,lead:`${base.lead} Ippudu example ni kalisi chuddam.`,explain:`Read the example from top to bottom. Notice how each line uses this idea: ${base.short}`,code:base.code,quiz:[`Which idea is this lesson about?`,[base.title,'Changing a webpage color','Choosing a music track'],0,base.quiz[3]]},
+  {base,stage:2,title:`${base.title} · Try an example`,short:`Practice ${base.title.toLowerCase()} with a tiny example.`,lead:`${base.lead} Ippudu nee turn.`,explain:`Trace the example line by line. Guess the result, then run it in the compiler. ${base.short}`,code:base.code,quiz:[`What is the best way to learn ${base.title.toLowerCase()}?`,['Read each line and try the small example','Skip the example and guess','Remove every name from the code'],0,base.quiz[3]]}
 ]).map((m,i)=>({...m,icon:m.base.icon,mins:m.base.mins,label:`MODULE ${String(i+1).padStart(3,'0')}`,baseIndex:Math.floor(i/3),caption:m.explain,explanation:m.explain,next:null}));
 modules.forEach((m,i)=>{m.next=modules[i+1]?.title||'Course complete!';});
 const lessonPracticeSources={
@@ -235,13 +235,71 @@ function renderProgress(){
   $('#progress-checklist').innerHTML=modules.map((m,i)=>`<div class="check-row ${completed.has(i)?'done':''}"><span class="checkmark">${completed.has(i)?'✓':String(i+1).padStart(2,'0')}</span><div><strong>${escapeHtml(m.title)}</strong><small>${escapeHtml(m.short)}</small></div><span class="check-status">${completed.has(i)?'DONE':`${m.mins} MIN`}</span></div>`).join('');
   renderModules();
 }
+function describeExampleStep(base,lines,index){
+  const line=String(lines[index]||'').trim().replace(/\s+/g,' '),previous=String(lines[index-1]||'').trim();
+  const numbered=line.match(/^\d+[.)]\s*(.+)$/);
+  if(numbered){const action=numbered[1];const body=/read|look/i.test(action)?'First, look at the instructions so you know what to do.':/show|display|print/i.test(action)?'This step shows the result after the earlier instructions are followed.':'The computer follows instructions from top to bottom. This is the next action.';return {title:action,body};}
+  if(/^#include\b/.test(line))return {title:'Load the C input/output tools',body:'This lets the program use tools such as printf to show text.'};
+  if(/^(?:int|void)\s+main\s*\(/.test(line))return {title:'Start the program',body:'C begins running the instructions inside main().' };
+  if(/^(?:void|int|float|double|char)\s+[A-Za-z_]\w*\s*\([^;]*\)\s*\{/.test(line))return {title:'Define a function',body:'This names a group of instructions that the program can run.'};
+  if(/^struct\s+(\w+)\s*\{/.test(line)){const name=line.match(/^struct\s+(\w+)/)[1];return {title:`Define the ${name} record`,body:'The fields below belong together as one named record.'};}
+  if(/^union\s+(\w+)\s*\{/.test(line)){const name=line.match(/^union\s+(\w+)/)[1];return {title:`Define the ${name} union`,body:'Its members can use the same memory space.'};}
+  if(/^struct\s+(\w+)\s+(\w+)\s*=/.test(line)){const [,type,name]=line.match(/^struct\s+(\w+)\s+(\w+)\s*=/);return {title:`Create a ${type} record`,body:`${name} stores one complete ${type} record.`};}
+  if(/^union\s+(\w+)\s+(\w+)\s*=/.test(line)){const [,type,name]=line.match(/^union\s+(\w+)\s+(\w+)\s*=/);return {title:`Create a ${type} union`,body:`${name} stores one active ${type} member at a time.`};}
+  if(/\bfopen\s*\(/.test(line))return {title:'Open a file',body:'fopen connects the program to a file so it can read or write.'};
+  if(/\bfprintf\s*\(/.test(line))return {title:'Write to the file',body:'fprintf sends the given text or values into the open file.'};
+  if(/\bfscanf\s*\(/.test(line))return {title:'Read from the file',body:'fscanf takes formatted data from the open file.'};
+  if(/\bfclose\s*\(/.test(line))return {title:'Close the file',body:'Close the file when the program has finished using it.'};
+  if(/\bprintf\s*\(/.test(line)||/\bputs\s*\(/.test(line))return {title:'Show the result',body:'This line displays text or a value on the screen.'};
+  if(/\bscanf\s*\(/.test(line))return {title:'Read what the learner types',body:'scanf reads the input and stores it at the variable address.'};
+  if(/^else\s+if\s*\(/.test(line))return {title:'Check the next choice',body:'C tests this condition only when the earlier if condition was false.'};
+  if(/^if\s*\(/.test(line))return {title:'Check a condition',body:'If this condition is true, C runs the instructions inside the braces.'};
+  if(/^else\b/.test(line))return {title:'Choose the other path',body:'This block runs when the earlier if condition is false.'};
+  if(/^switch\s*\(/.test(line))return {title:'Choose a matching case',body:'switch compares this value with the case labels below.'};
+  if(/^case\b/.test(line))return {title:'Handle this matching value',body:'C runs this case when its value matches the switch value.'};
+  if(/^default\s*:/.test(line))return {title:'Set the fallback choice',body:'default runs when none of the case values match.'};
+  if(/^for\s*\(/.test(line))return {title:'Repeat with a for loop',body:'The for line sets up when the loop starts, checks, and changes.'};
+  if(/^while\s*\(/.test(line))return {title:'Repeat while this is true',body:'C checks the condition before each loop and stops when it is false.'};
+  if(/^do\b/.test(line))return {title:'Start a do-while loop',body:'This loop runs its block once before checking the condition.'};
+  if(/^break\s*;/.test(line))return {title:'Stop this loop or case',body:'break exits the current loop or switch block.'};
+  if(/^continue\s*;/.test(line))return {title:'Move to the next loop turn',body:'continue skips the remaining lines in this turn.'};
+  if(/^return\b/.test(line))return {title:'Finish this function',body:'return sends the result back or ends the function.'};
+  if(line==='{'||line.endsWith('{'))return {title:'Open this code block',body:'The opening brace groups the instructions that belong together.'};
+  if(line==='}'||line==='};')return {title:'Close this code block',body:'The closing brace marks where this group of instructions ends.'};
+  if(/^\/\//.test(line))return /output/i.test(line)?{title:'See the expected output',body:'This is a comment for people; C does not run it.'}:{title:'Read the code note',body:'Text after // is a note for people, not an instruction for C.'};
+  if(/\b(?:malloc|calloc|realloc|free)\s*\(/.test(line))return {title:'Manage memory',body:'This line asks for memory or releases memory that is no longer needed.'};
+  if(!/^(?:(?:const|unsigned|signed)\s+)*(?:int|float|double|char|long|short|size_t|FILE)\s+/.test(line)&&/\w+\s*\[[^\]]*\]/.test(line))return /\]\s*(?:=|\+=|-=|\+\+|--)/.test(line)?{title:'Update an array item',body:'The number in brackets selects which item gets changed.'}:{title:'Use an array item',body:'The number inside square brackets selects an item by its index.'};
+  if(/\*\s*\w+\s*=/.test(line)||/\*\w+\s*=/.test(line))return {title:'Store an address in a pointer',body:'A pointer keeps an address so the program can reach that value.'};
+  if(/\*\w+/.test(line))return {title:'Use a value through a pointer',body:'The star accesses the value at the address stored in the pointer.'};
+  if(/(?:->|\.\w)/.test(line))return {title:'Access a record field',body:'Use the field name to read or change one part of the record.'};
+  if(/(?:\+\+|--)/.test(line))return {title:/\+\+/.test(line)?'Increase the value':'Decrease the value',body:'This operator changes the variable by one.'};
+  if(/^(?:(?:const|unsigned|signed)\s+)*(?:int|float|double|char|long|short|size_t|FILE)\s+/.test(line)){
+    const name=line.match(/\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*(?:=|;|,)/),variable=name?.[1]||'variable';
+    const type=/^char\b/.test(line)?'text or a character':/^float\b|^double\b/.test(line)?'a decimal number':'a whole number';
+    return {title:`Create ${variable}`,body:`This declares ${variable} to store ${type}.`};
+  }
+  if(/^[A-Za-z_]\w*(?:\[[^\]]+\])?\s*(?:=|\+=|-=|\*=|\/=)/.test(line)){
+    const name=line.match(/^([A-Za-z_]\w*(?:\[[^\]]+\])?)/)?.[1]||'this variable';
+    return {title:`Update ${name}`,body:'The calculation on the right becomes the new value on the left.'};
+  }
+  if(/^[A-Za-z_]\w*\s+[*&]?\s*[A-Za-z_]\w*\s*\(/.test(line))return {title:'Call a function',body:'This runs a named function and gives it the values shown in parentheses.'};
+  if(/^(?:C code|Compiler|Running program)$/i.test(line))return {title:line==='Compiler'?'Translate the C code':line==='Running program'?'Run the finished program':'Write the C code',body:'These are the main stages that turn instructions into a running program.'};
+  return {title:`Example line ${index+1}`,body:`This line is part of the ${base.title.toLowerCase()} example. Notice how it connects to the previous line: ${previous||'the start of the example'}.`};
+}
 function buildLessonSlides(m){
-  return [
-    {tag:'THE SIMPLE IDEA',title:'What does this mean?',body:`${m.short} సులభంగా చెప్పాలంటే: ${m.lead} ${m.explain}`},
-    {tag:'WHY IT HELPS',title:'One useful thing to remember',body:`Ee idea enduku useful ante, ${m.base.lead} Ippudu example ni okko step chuddam.`}
-  ].concat(m.code.map((line,index)=>({tag:`EXAMPLE · STEP ${index+1}`,title:index===0?'Start here':`Then do this`,body:index===0?`Munduga ee first line ni slow-ga chaduvu. It starts our ${m.base.title.toLowerCase()} example.`:`Tarvata ee next line ni follow avvu. ${m.base.quiz[3]}`,code:line})),[
-    {tag:'QUICK RECAP',title:'The big idea',body:`${m.base.title}: ${m.base.lead} ${m.base.quiz[3]} Ippudu mee own words lo cheppadaniki try cheyyi.`}
-  ]);
+  const intro=m.stage===0
+    ?{tag:'THE SIMPLE IDEA',title:'In simple words',body:`${m.lead} ${m.explain}`}
+    :m.stage===1
+      ?{tag:'FOLLOW THE EXAMPLE',title:'Watch each line do its job',body:`${m.base.short} Ippudu example ni line by line chuddam.`}
+      :{tag:'YOUR TURN',title:'Trace the example',body:`Read each line and guess what it does. Compiler lo run chesi nee guess correct-o chudu.`};
+  const steps=m.code.map((line,index)=>{
+    if(/^[↓↘→←]+$/.test(String(line).trim()))return null;
+    const detail=describeExampleStep(m.base,m.code,index);
+    return {tag:`EXAMPLE · STEP ${index+1}`,title:detail.title,body:detail.body,code:line};
+  }).filter(Boolean);
+  return [intro,...steps,
+    {tag:'QUICK RECAP',title:'Remember this',body:`${m.base.short} Try the idea in the compiler.`}
+  ];
 }
 function renderModulePractice(){
   const example=currentPracticeExamples[currentPracticeExample];if(!example)return;
@@ -616,4 +674,3 @@ $$('[data-close-signin]').forEach(b=>b.addEventListener('click',()=>$('#signin-m
 $('#signin-modal').addEventListener('click',e=>{if(e.target===$('#signin-modal'))$('#signin-modal').close();});
 function setDate(){const d=new Date();$('#today-date').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}).toUpperCase();}
 setDate();renderModules();renderProgress();renderGame();updateLineNumbers();
-
