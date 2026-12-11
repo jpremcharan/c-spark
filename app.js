@@ -359,6 +359,7 @@ function readerSpeechChunks(text){
     .replace(/\bcheppalante\b/gi,'to put it simply')
     .replace(/\bstep-by-step\s+ga\b/gi,'one step at a time')
     .replace(/\bslow-ga\b/gi,'slowly').replace(/\bclear-ga\b/gi,'clearly').replace(/\beasy-ga\b/gi,'easily')
+    .replace(/\bga\b/gi,'గా')
     .replace(/\s+/g,' ').replace(/\bC\b/g,'C language').replace(/([a-zA-Z])[-–]([a-zA-Z])/g,'$1 $2').trim();
   const parts=clean.match(/[\u0C00-\u0C7F]+(?:\s+[\u0C00-\u0C7F]+)*|[^\u0C00-\u0C7F]+/g)||[],chunks=[];
   for(const part of parts){
